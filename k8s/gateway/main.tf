@@ -14,6 +14,11 @@ resource "kubernetes_manifest" "certificate" {
         kind = "ClusterIssuer"
       }
       dnsNames = var.hosts
+      privateKey = {
+        algorithm      = "ECDSA"
+        size           = 384
+        rotationPolicy = "Always"
+      }
     }
   }
 }

@@ -16,6 +16,11 @@ resource "kubernetes_manifest" "harbor_certificate" {
         kind = var.certificate_issuer_kind
       }
       dnsNames = [var.ingress_host]
+      privateKey = {
+        algorithm      = "ECDSA"
+        size           = 384
+        rotationPolicy = "Always"
+      }
     }
   }
 }
